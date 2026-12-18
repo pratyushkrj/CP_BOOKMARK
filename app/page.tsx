@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 interface Problem {
   _id: string;
   title: string;
-  Notes?: string;
+  notes?: string;
   platform: string;
   topic: string;
   difficulty: "Easy" | "Medium" | "Hard";
@@ -16,7 +16,7 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
 
   const [title, setTitle] = useState("");
-  const [Notes, setNotes] = useState("");
+  const [notes, setnotes] = useState("");
   const [platform, setPlatform] = useState("Codeforces");
   const [topic, setTopic] = useState("DP");
   const [difficulty, setDifficulty] = useState<"Easy" | "Medium" | "Hard">("Medium");
@@ -39,14 +39,14 @@ export default function Home() {
     const res = await fetch("/api/problems", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title, Notes, platform, topic, difficulty }),
+      body: JSON.stringify({ title, notes, platform, topic, difficulty }),
     });
 
     if (res.ok) {
       const savedProblem = await res.json();
       setProblems([savedProblem, ...problems]);
       setTitle("");
-      setNotes("");
+      setnotes("");
     }
   };
 
@@ -104,9 +104,9 @@ export default function Home() {
             </select>
             <input
               type="text"
-              placeholder="Notes / key takeaway"
-              value={Notes}
-              onChange={(e) => setNotes(e.target.value)}
+              placeholder="notes / key takeaway"
+              value={notes}
+              onChange={(e) => setnotes(e.target.value)}
               className="md:col-span-2 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-500"
             />
           </div>
@@ -135,7 +135,7 @@ export default function Home() {
                   <p className="text-xs text-zinc-400 mt-1">
                     {p.platform} • {p.topic} • {p.difficulty}
                   </p>
-                  {p.Notes && <p className="text-xs text-zinc-300 mt-1">{p.Notes}</p>}
+                  {p.notes && <p className="text-xs text-zinc-300 mt-1">{p.notes}</p>}
                 </div>
                 <button
                   onClick={() => deleteProblem(p._id)}
